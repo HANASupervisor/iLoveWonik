@@ -1,0 +1,14 @@
+{
+    "optimizer": "COBYLA",
+    "parameter": [
+        -0.48345667468212367,
+        -0.4427883671881392,
+        1.0723781996627004,
+        1.3272032565568395
+    ],
+    "loss": 4.20438260916609e-11,
+    "evaluation": 40,
+    "iteration": null,
+    "success": true,
+    "message": "N/A"
+}

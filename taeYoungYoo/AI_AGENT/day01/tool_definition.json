@@ -1,0 +1,32 @@
+{
+  "name": "calculator",
+  "description": "두 숫자의 사칙연산을 수행합니다.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "a": {
+        "type": "number",
+        "description": "첫 번째 숫자"
+      },
+      "b": {
+        "type": "number",
+        "description": "두 번째 숫자"
+      },
+      "operation": {
+        "type": "string",
+        "description": "연산 종류",
+        "enum": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      }
+    },
+    "required": [
+      "a",
+      "b",
+      "operation"
+    ]
+  }
+}

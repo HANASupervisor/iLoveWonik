@@ -1,0 +1,10 @@
+python -m venv .venv
+
+pip install -r requirements.txt
+ollama pull gemma3:1b
+
+python run_indexing.py
+python check_index.py
+python cli_app.py
+
+python test_rag_quality.py

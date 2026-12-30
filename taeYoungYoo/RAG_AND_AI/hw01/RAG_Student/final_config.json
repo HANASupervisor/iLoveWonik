@@ -1,0 +1,11 @@
+{
+  "chunk_size": 800,
+  "overlap": 100,
+  "top_k": 5,
+  "prompt": "grounded",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "llm": "qwen2.5:3b",
+  "ollama_url": "http://localhost:11434",
+  "temperature": 0,
+  "seed": 42
+}

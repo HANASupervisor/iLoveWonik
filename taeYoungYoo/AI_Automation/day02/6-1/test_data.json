@@ -1,0 +1,5 @@
+[
+  {"customer_id":"C001","score":85,"expected_path":"TRUE"},
+  {"customer_id":"C002","score":60,"expected_path":"FALSE"},
+  {"customer_id":"C003","score":80,"expected_path":"TRUE"}
+]

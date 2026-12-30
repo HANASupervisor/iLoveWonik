@@ -1,0 +1,3 @@
+﻿workflow,execution_order,context,answer,dependency_satisfied
+original,input → process → answer,분석된 질문: 회사의 휴가 규정은?,분석된 질문: 회사의 휴가 규정은? / 처리 완료,True
+changed,input → answer → process,분석된 질문: 회사의 휴가 규정은?, / 처리 완료,False

@@ -1,0 +1,110 @@
+{
+  "name": "Part 5 - Slide 21 - API Response Field Extraction",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-21",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:8000/api/forecast",
+        "options": {}
+      },
+      "id": "http-request-21",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-1",
+              "name": "regId",
+              "value": "={{ $json.response.body.items.item[0].regId }}",
+              "type": "string"
+            },
+            {
+              "id": "field-2",
+              "name": "tmFc",
+              "value": "={{ $json.response.body.items.item[0].tmFc }}",
+              "type": "string"
+            },
+            {
+              "id": "field-3",
+              "name": "wfKor",
+              "value": "={{ $json.response.body.items.item[0].wfKor }}",
+              "type": "string"
+            },
+            {
+              "id": "field-4",
+              "name": "ta",
+              "value": "={{ Number($json.response.body.items.item[0].ta) }}",
+              "type": "number"
+            },
+            {
+              "id": "field-5",
+              "name": "ws",
+              "value": "={{ Number($json.response.body.items.item[0].ws) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "edit-fields-21",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        680,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

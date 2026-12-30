@@ -1,0 +1,16 @@
+[기본]
+[1] 질문 입력
+[2] 질문 처리
+[3] 답변 생성
+최종 답변: 분석된 질문: 회사의 휴가 규정은? / 처리 완료
+
+[변경]
+[1] 질문 입력
+[3] 답변 생성
+[2] 질문 처리
+최종 답변: ' / 처리 완료'
+최종 context: '분석된 질문: 회사의 휴가 규정은?'
+
+[비교]
+original: dependency_satisfied=True
+changed: dependency_satisfied=False

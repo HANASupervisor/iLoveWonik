@@ -1,0 +1,3 @@
+import transformers
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+print(transformers.__version__)
