@@ -1,0 +1,5 @@
+{
+  "P001": {"product_id":"P001", "name":"키보드", "price":50000, "stock":12, "description":"무선 키보드"},
+  "P002": {"product_id":"P002", "name":"모니터", "price":350000, "stock":8, "description":"27인치 모니터"},
+  "P003": {"product_id":"P003", "name":"마우스", "price":30000, "stock":15, "description":"무선 마우스"}
+}

@@ -1,0 +1,8 @@
+# 용량이 커서 GitHub에 올릴 수 없는 파일 (다시 내려받을 수 있음)
+*.bin
+**/data/MNIST/
+**/data/FashionMNIST/
+**/data/cifar-10-batches-py/
+**/data/cifar-10-python.tar.gz
+machinelearning/20260813/human_activity/
+*.ttf

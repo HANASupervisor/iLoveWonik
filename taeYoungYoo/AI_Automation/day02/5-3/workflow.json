@@ -1,0 +1,144 @@
+{
+  "name": "Part5 Slide23 - Webhook and API Merge",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "forecast-request",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1111111-1111-4111-8111-111111111111",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "c2222222-2222-4222-8222-222222222222"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:8000/api/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "regId",
+              "value": "={{ $json.body.regId }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b1111111-1111-4111-8111-111111111111",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "regId",
+              "value": "={{ $json.response.body.items.item[0].regId }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "city",
+              "value": "={{ $('Webhook').item.json.body.city }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "date",
+              "value": "={{ $('Webhook').item.json.body.date }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "weather",
+              "value": "={{ $json.response.body.items.item[0].wfKor ?? \"정보없음\" }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "temp",
+              "value": "={{ Number($json.response.body.items.item[0].ta) }}",
+              "type": "number"
+            },
+            {
+              "id": "6",
+              "name": "wind",
+              "value": "={{ Number($json.response.body.items.item[0].ws) }}",
+              "type": "number"
+            },
+            {
+              "id": "7",
+              "name": "windKmh",
+              "value": "={{ Number($json.response.body.items.item[0].ws) * 3.6 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "d1111111-1111-4111-8111-111111111111",
+      "name": "Edit Fields - Merge Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        750,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields - Merge Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

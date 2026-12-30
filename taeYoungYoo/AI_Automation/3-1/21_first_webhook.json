@@ -1,0 +1,24 @@
+{
+  "name": "Part3_Webhook_Practice",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "7e4dfd9d-c9e8-452d-a646-c93187386d92",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300],
+      "webhookId": "9a65aaf3-9b1c-4b6e-9b0b-3aab0841b60e"
+    }
+  ],
+  "connections": {},
+  "settings": {"executionOrder": "v1"},
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

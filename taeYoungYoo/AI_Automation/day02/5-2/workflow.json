@@ -1,0 +1,172 @@
+{
+  "name": "Part 5 - Slide 22 - Field Add and Transform",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:8000/api/forecast",
+        "options": {}
+      },
+      "id": "http-request",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-regId",
+              "name": "regId",
+              "value": "={{ $json.response.body.items.item[0].regId }}",
+              "type": "string"
+            },
+            {
+              "id": "field-tmFc",
+              "name": "tmFc",
+              "value": "={{ $json.response.body.items.item[0].tmFc }}",
+              "type": "string"
+            },
+            {
+              "id": "field-wfKor",
+              "name": "wfKor",
+              "value": "={{ $json.response.body.items.item[0].wfKor }}",
+              "type": "string"
+            },
+            {
+              "id": "field-ta",
+              "name": "ta",
+              "value": "={{ $json.response.body.items.item[0].ta }}",
+              "type": "string"
+            },
+            {
+              "id": "field-ws",
+              "name": "ws",
+              "value": "={{ $json.response.body.items.item[0].ws }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "edit-extract",
+      "name": "Edit Fields - Extract",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-temp",
+              "name": "temp",
+              "value": "={{ Number($json.ta) }}",
+              "type": "number"
+            },
+            {
+              "id": "field-wind",
+              "name": "wind",
+              "value": "={{ Number($json.ws) }}",
+              "type": "number"
+            },
+            {
+              "id": "field-weather",
+              "name": "weather",
+              "value": "={{ $json.wfKor ?? \"정보없음\" }}",
+              "type": "string"
+            },
+            {
+              "id": "field-tempC",
+              "name": "tempC",
+              "value": "={{ Number($json.ta) }}",
+              "type": "number"
+            },
+            {
+              "id": "field-windKmh",
+              "name": "windKmh",
+              "value": "={{ Number($json.ws) * 3.6 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "edit-transform",
+      "name": "Edit Fields - Transform",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields - Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields - Extract": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields - Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}
